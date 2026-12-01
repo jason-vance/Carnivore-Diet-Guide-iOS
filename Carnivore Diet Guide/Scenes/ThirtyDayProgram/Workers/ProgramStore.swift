@@ -26,7 +26,8 @@ final class ProgramStore: ObservableObject {
     /// Set when something outside the 30 Days tab, such as a reminder or the Home card, should open it. HomeView
     /// switches to the tab and clears it.
     @Published var pendingOpenProgramTab: Bool = false
-    /// Set when the user taps the Home card: the day to show. The 30 Days tab opens that day and clears it.
+    /// Set when the user taps the Home card or a morning reminder: the day to show. The 30 Days tab opens that day
+    /// and clears it.
     @Published var pendingDayToOpen: Int?
     /// Set after the first check-in on a review day. HomeView celebrates it and clears it.
     @Published var pendingMilestone: ProgramMilestone?
@@ -36,8 +37,8 @@ final class ProgramStore: ObservableObject {
     /// Set while the user is back with Carnivore+ after days they couldn't open, until they say whether they kept
     /// eating carnivore. The 30 Days tab asks, and the Home card points there. See `ProgramWelcomeBack`.
     @Published private(set) var welcomeBack: ProgramWelcomeBack?
-    /// Set when the Home card's welcome back is tapped. The 30 Days tab goes back to its overview, where the
-    /// question is, and clears it.
+    /// Set when the Home card's welcome back or a reminder should show the overview. The 30 Days tab goes back to
+    /// it and clears it.
     @Published var pendingShowOverview: Bool = false
 
     private let localStore: ProgramLocalStore
@@ -242,12 +243,22 @@ final class ProgramStore: ObservableObject {
         )
     }
 
-    /// Called when the user taps a program reminder. Both kinds open the 30 Days tab, and an evening one also
-    /// opens that day's check-in.
-    func openReminder(identifier: String) {
+    /// Called when the user taps a program reminder. Both kinds open the 30 Days tab, replacing whatever day it
+    /// still had open from before. A morning one opens today's day, or the overview while there's a welcome back
+    /// to answer or the program is over. An evening one opens that day's check-in over the overview.
+    func openReminder(identifier: String, now: Date = .now) {
         guard let reminder = ProgramReminderScheduler.reminder(fromIdentifier: identifier) else { return }
         iocContainer.resolve(Analytics.self)?.logProgramReminderOpened(day: reminder.day, kind: reminder.kind)
-        if reminder.kind == .evening {
+        switch reminder.kind {
+        case .morning:
+            // Today's day rather than the reminder's, in case it sat in Notification Center since an earlier day.
+            if let day = currentDay(now: now), welcomeBack == nil, !isFinished(now: now) {
+                pendingDayToOpen = day
+            } else {
+                pendingShowOverview = true
+            }
+        case .evening:
+            pendingShowOverview = true
             pendingCheckInFromReminder = reminder.day
         }
         pendingOpenProgramTab = true

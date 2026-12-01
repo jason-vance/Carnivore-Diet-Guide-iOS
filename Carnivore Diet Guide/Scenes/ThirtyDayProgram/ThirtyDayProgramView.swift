@@ -32,15 +32,16 @@ struct ThirtyDayProgramView: View {
         checkInRoute = ProgramCheckInRoute(day: day)
     }
 
-    /// The Home card opens its day here, replacing whatever this tab had open so Back leads to the overview.
-    private func openDayFromHome(_ day: Int?) {
+    /// The Home card and morning reminders open a day here, replacing whatever this tab had open so Back leads to
+    /// the overview.
+    private func openPendingDay(_ day: Int?) {
         guard let day else { return }
         store.pendingDayToOpen = nil
         navigationPath = NavigationPath([ProgramDayRoute(day: day)])
     }
 
-    /// The Home card's welcome back opens the overview, where the question is.
-    private func showOverviewFromHome(_ shouldShow: Bool) {
+    /// The Home card's welcome back and reminders that don't open a day come back to the overview.
+    private func showPendingOverview(_ shouldShow: Bool) {
         guard shouldShow else { return }
         store.pendingShowOverview = false
         navigationPath = NavigationPath()
@@ -104,10 +105,10 @@ struct ThirtyDayProgramView: View {
             openCheckInFromReminder(day)
         }
         .onChange(of: store.pendingDayToOpen, initial: true) { _, day in
-            openDayFromHome(day)
+            openPendingDay(day)
         }
         .onChange(of: store.pendingShowOverview, initial: true) { _, shouldShow in
-            showOverviewFromHome(shouldShow)
+            showPendingOverview(shouldShow)
         }
         .onChange(of: scenePhase) { _, phase in
             guard phase == .active else { return }
