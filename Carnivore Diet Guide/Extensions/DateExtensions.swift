@@ -22,14 +22,15 @@ extension Date {
             return formatter.string(from: self)
         }
         
+        // The singular forms are spelled out, since there's no string catalog to supply plural variants.
         if secondsAgo >= secondsPerDay {
             let days = secondsAgo / secondsPerDay
-            return String(localized: "\(days) days ago")
+            return days == 1 ? String(localized: "1 day ago") : String(localized: "\(days) days ago")
         }
-        
+
         if secondsAgo >= secondsPerHour {
             let hours = secondsAgo / secondsPerHour
-            return String(localized: "\(hours) hours ago")
+            return hours == 1 ? String(localized: "1 hour ago") : String(localized: "\(hours) hours ago")
         }
         
         if secondsAgo >= 2 * secondsPerMinute {

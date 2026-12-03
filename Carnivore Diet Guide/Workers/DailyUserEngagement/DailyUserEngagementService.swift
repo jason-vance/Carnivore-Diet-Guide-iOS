@@ -126,7 +126,9 @@ class DailyUserEngagementService {
     private func sendNotification(_ newArticles: [Article]) {
         notificationService.send(notification: .init(
             identifier: notificationId,
-            title: String(localized: "\(newArticles.count) New Article Available"),
+            title: newArticles.count == 1
+                ? String(localized: "1 New Article Available")
+                : String(localized: "\(newArticles.count) New Articles Available"),
             body: String(localized: "Come see what's new!"),
             badgeValue: newArticles.count == 0 ? 1 : newArticles.count,
             trigger: .init(timeInterval: 1, repeats: false)
