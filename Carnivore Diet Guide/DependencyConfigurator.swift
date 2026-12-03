@@ -32,6 +32,7 @@ func setup(iocContainer: Container) {
     //Resources
     iocContainer.autoregister(ResourceFavoriter.self, initializer: { ResourceFavoriter.forProd })
     iocContainer.autoregister(FavoriteCountProvider.self, initializer: FirebaseFavoriteCountProvider.init)
+    iocContainer.autoregister(FavoritesProvider.self, initializer: FirebaseUserRepository.init)
     iocContainer.autoregister(ResourceReporter.self, initializer: FirebaseReportRepository.init)
     iocContainer.autoregister(ResourceDeleter.self, initializer: FirebaseResourceDeleter.getInstance)
     iocContainer.autoregister(ResourceCreatedActivityTracker.self, initializer: FirebaseResourceActivityRepository.init)

@@ -17,6 +17,10 @@ struct UserProfileView: View {
         case whyCarnivore
     }
     
+    private enum Destination: Hashable {
+        case favorites
+    }
+    
     let userId: String
     
     @StateObject private var model = UserProfileViewModel(
@@ -62,7 +66,7 @@ struct UserProfileView: View {
     }
     
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $navigationPath) {
             VStack(spacing: 0) {
                 TopBar()
                 ScrollView {
@@ -76,6 +80,11 @@ struct UserProfileView: View {
                             .padding(.top, 16)
                         ProfileControls()
                             .padding(.bottom)
+                        if model.isMe == true {
+                            FavoritesRow()
+                                .padding(.horizontal)
+                                .padding(.bottom)
+                        }
                         BioField()
                         WhyCarnivoreField()
                         CarnivoreSinceField()
@@ -84,6 +93,18 @@ struct UserProfileView: View {
                 }
             }
             .background(Color.background)
+            .navigationDestination(for: Destination.self) { destination in
+                switch destination {
+                case .favorites:
+                    FavoritesView(userId: userId)
+                }
+            }
+            .navigationDestination(for: Article.self) { article in
+                ArticleDetailView(article: article)
+            }
+            .navigationDestination(for: Recipe.self) { recipe in
+                RecipeDetailView(recipe: recipe)
+            }
         }
         .background(Color.background)
         .alert(errorMessage, isPresented: $showError) {}
@@ -177,6 +198,38 @@ struct UserProfileView: View {
         .fullScreenCover(isPresented: $showCreateContent) {
             CreateContentView()
         }
+    }
+    
+    @ViewBuilder func FavoritesRow() -> some View {
+        Button {
+            navigationPath.append(Destination.favorites)
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "heart.fill")
+                    .font(.title3)
+                    .foregroundStyle(Color.accent)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("My Favorites")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Color.text)
+                    Text("Articles and recipes you've liked")
+                        .font(.caption)
+                        .foregroundStyle(Color.text.opacity(0.6))
+                }
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(Color.text.opacity(0.6))
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+            .background {
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .foregroundStyle(Color.accent.opacity(0.1))
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.pressable)
     }
     
     @ViewBuilder func ControlsForOthersProfile() -> some View {

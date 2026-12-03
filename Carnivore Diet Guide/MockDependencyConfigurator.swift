@@ -29,6 +29,7 @@ func setupMockIocContainer(_ iocContainer: Container) {
     //Resources
     iocContainer.autoregister(ResourceFavoriter.self, initializer: { ResourceFavoriter.forPreviews })
     iocContainer.autoregister(FavoriteCountProvider.self, initializer: MockFavoriteCountProvider.init)
+    iocContainer.autoregister(FavoritesProvider.self, initializer: MockFavoritesProvider.init)
     iocContainer.autoregister(ResourceReporter.self, initializer: MockResourceReporter.init)
     iocContainer.autoregister(ResourceDeleter.self, initializer: MockResourceDeleter.getInstance)
     iocContainer.autoregister(ResourceCreatedActivityTracker.self, initializer: MockResourceCreatedActivityTracker.init)

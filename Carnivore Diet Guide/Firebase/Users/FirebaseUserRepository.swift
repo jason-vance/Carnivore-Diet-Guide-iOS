@@ -192,6 +192,21 @@ extension FirebaseUserRepository: UserDataSaver {
     }
 }
 
+extension FirebaseUserRepository: FavoritesProvider {
+
+    /// Reads the raw arrays instead of decoding the whole user doc, so a doc that fails to decode still shows its
+    /// favorites. Likes are added with arrayUnion, which appends, so reversing puts the newest like first.
+    func fetchFavorites(ofUser userId: String) async throws -> FavoriteIds {
+        guard !userId.isEmpty else { throw TextError("`userId` is empty") }
+
+        let doc = try await usersCollection.document(userId).getDocument()
+        let articleIds = doc.get(FirestoreUserDoc.CodingKeys.favoriteArticles.rawValue) as? [String] ?? []
+        let recipeIds = doc.get(FirestoreUserDoc.CodingKeys.favoriteRecipes.rawValue) as? [String] ?? []
+
+        return .init(articleIds: articleIds.reversed(), recipeIds: recipeIds.reversed())
+    }
+}
+
 extension FirebaseUserRepository: RemoteUserDataFetcher {
 
     func fetchUser(userId: String) async throws -> UserData {
