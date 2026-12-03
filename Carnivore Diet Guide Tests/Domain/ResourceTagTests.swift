@@ -6,6 +6,7 @@
 //
 
 import XCTest
+@testable import Carnivore_Diet_Guide
 
 // Assuming Resource.Tag class is defined as in the previous example
 class ResourceTagTests: XCTestCase {

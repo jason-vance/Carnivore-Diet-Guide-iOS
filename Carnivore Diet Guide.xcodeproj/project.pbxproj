@@ -12,22 +12,9 @@
 		56025D262B6B04AB00F31A07 /* StringExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56025D252B6B04AB00F31A07 /* StringExtensions.swift */; };
 		56025D292B6B8CD000F31A07 /* UI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56025D282B6B8CD000F31A07 /* UI.swift */; };
 		56103CFB2CAB62D400035D7B /* LocalUserDataFetcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56103CFA2CAB62D400035D7B /* LocalUserDataFetcher.swift */; };
-		56103CFC2CAB62D400035D7B /* LocalUserDataFetcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56103CFA2CAB62D400035D7B /* LocalUserDataFetcher.swift */; };
 		56103CFE2CAB637C00035D7B /* RemoteUserDataFetcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56103CFD2CAB637C00035D7B /* RemoteUserDataFetcher.swift */; };
-		56103CFF2CAB637C00035D7B /* RemoteUserDataFetcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56103CFD2CAB637C00035D7B /* RemoteUserDataFetcher.swift */; };
 		56103D022CAC7AD900035D7B /* Analytics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56103D012CAC7AD900035D7B /* Analytics.swift */; };
-		56103D032CAC7AD900035D7B /* Analytics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56103D012CAC7AD900035D7B /* Analytics.swift */; };
 		56103D052CAC7B6C00035D7B /* FirebaseAnalyticsAnalytics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56103D042CAC7B6C00035D7B /* FirebaseAnalyticsAnalytics.swift */; };
-		56103D062CAC7B6C00035D7B /* FirebaseAnalyticsAnalytics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56103D042CAC7B6C00035D7B /* FirebaseAnalyticsAnalytics.swift */; };
-		5622EAAC2C70A71400FE9C36 /* Comment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 563BC6D42B75EE58008F3C50 /* Comment.swift */; };
-		5622EAB02C70A8B800FE9C36 /* CurrentUserIdProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56B88A712B70DC9800C4C0DB /* CurrentUserIdProvider.swift */; };
-		5622EAB42C70A95D00FE9C36 /* UI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56025D282B6B8CD000F31A07 /* UI.swift */; };
-		5622EAB92C70AC1600FE9C36 /* ResourceCommentActivityTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 563BC7272B7D914D008F3C50 /* ResourceCommentActivityTracker.swift */; };
-		5622EABA2C70AC5300FE9C36 /* StringExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56025D252B6B04AB00F31A07 /* StringExtensions.swift */; };
-		5622EADA2C755F8C00FE9C36 /* UserData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56B88A2C2B6CE9EF00C4C0DB /* UserData.swift */; };
-		5622EADB2C755F9200FE9C36 /* UserDataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56B88A762B70DCFD00C4C0DB /* UserDataProvider.swift */; };
-		5622EADD2C755FAD00FE9C36 /* PersonName.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56B88A2F2B6CEA7000C4C0DB /* PersonName.swift */; };
-		04C967B5CD6B6D4A61D8710F /* ValueOf.swift in Sources */ = {isa = PBXBuildFile; fileRef = C143948A809EC81D22E1DA33 /* ValueOf.swift */; };
 		56353B562B440C9900C4E972 /* Carnivore_Diet_GuideApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56353B552B440C9900C4E972 /* Carnivore_Diet_GuideApp.swift */; };
 		56353B5A2B440C9B00C4E972 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 56353B592B440C9B00C4E972 /* Assets.xcassets */; };
 		56353B5D2B440C9B00C4E972 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 56353B5C2B440C9B00C4E972 /* Preview Assets.xcassets */; };
@@ -39,41 +26,30 @@
 		563BC6E22B76F91D008F3C50 /* FirebaseCommentRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 563BC6E12B76F91D008F3C50 /* FirebaseCommentRepository.swift */; };
 		563BC6E42B76FA33008F3C50 /* FirestoreCommentDoc.swift in Sources */ = {isa = PBXBuildFile; fileRef = 563BC6E32B76FA33008F3C50 /* FirestoreCommentDoc.swift */; };
 		563BC6F62B78BDFA008F3C50 /* DateExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 563BC6F52B78BDFA008F3C50 /* DateExtensions.swift */; };
-		563BC6F82B78BE31008F3C50 /* DateExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 563BC6F52B78BDFA008F3C50 /* DateExtensions.swift */; };
 		563BC6FA2B78BE3E008F3C50 /* DateExtensionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 563BC6F92B78BE3E008F3C50 /* DateExtensionsTests.swift */; };
 		563BC6FC2B7A0973008F3C50 /* UserFetcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 563BC6FB2B7A0973008F3C50 /* UserFetcher.swift */; };
 		563BC6FE2B7AF4E8008F3C50 /* ResourceViewActivityTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 563BC6FD2B7AF4E8008F3C50 /* ResourceViewActivityTracker.swift */; };
 		563BC7082B7B0166008F3C50 /* PopularResources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 563BC7072B7B0166008F3C50 /* PopularResources.swift */; };
 		563BC70E2B7B65D1008F3C50 /* PopularResourcesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 563BC70D2B7B65D1008F3C50 /* PopularResourcesTests.swift */; };
-		563BC70F2B7B65D9008F3C50 /* PopularResources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 563BC7072B7B0166008F3C50 /* PopularResources.swift */; };
 		563BC7112B7B6DEB008F3C50 /* PopularResourceIdFetcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 563BC7102B7B6DEB008F3C50 /* PopularResourceIdFetcher.swift */; };
 		563BC7182B7CB67F008F3C50 /* CookTimeFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 563BC7172B7CB67F008F3C50 /* CookTimeFormatter.swift */; };
-		563BC7192B7CB67F008F3C50 /* CookTimeFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 563BC7172B7CB67F008F3C50 /* CookTimeFormatter.swift */; };
 		563BC71C2B7CB6D8008F3C50 /* CookTimeFormatterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 563BC71B2B7CB6D8008F3C50 /* CookTimeFormatterTests.swift */; };
 		563BC7222B7D6804008F3C50 /* FirebaseReportRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 563BC7212B7D6804008F3C50 /* FirebaseReportRepository.swift */; };
 		563BC7242B7D6941008F3C50 /* FirestoreReportedItemDoc.swift in Sources */ = {isa = PBXBuildFile; fileRef = 563BC7232B7D6941008F3C50 /* FirestoreReportedItemDoc.swift */; };
 		563BC7282B7D914D008F3C50 /* ResourceCommentActivityTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 563BC7272B7D914D008F3C50 /* ResourceCommentActivityTracker.swift */; };
 		565CFEBB2C87D46000CBEEAC /* SearchResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 565CFEBA2C87D46000CBEEAC /* SearchResult.swift */; };
-		565CFEBC2C87D46000CBEEAC /* SearchResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 565CFEBA2C87D46000CBEEAC /* SearchResult.swift */; };
 		565CFEC32C88FC4F00CBEEAC /* Cache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 565CFEC22C88FC4F00CBEEAC /* Cache.swift */; };
-		565CFEC42C88FC4F00CBEEAC /* Cache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 565CFEC22C88FC4F00CBEEAC /* Cache.swift */; };
 		565CFEC62C88FC6E00CBEEAC /* CacheTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 565CFEC52C88FC6E00CBEEAC /* CacheTests.swift */; };
 		5673D9F92C9B920B007833E0 /* TextError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5673D9F82C9B920B007833E0 /* TextError.swift */; };
-		5673D9FA2C9B920B007833E0 /* TextError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5673D9F82C9B920B007833E0 /* TextError.swift */; };
 		5673D9FC2CA34402007833E0 /* ResourceOnDeviceWasViewedFlagger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5673D9FB2CA34402007833E0 /* ResourceOnDeviceWasViewedFlagger.swift */; };
-		5673D9FD2CA34402007833E0 /* ResourceOnDeviceWasViewedFlagger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5673D9FB2CA34402007833E0 /* ResourceOnDeviceWasViewedFlagger.swift */; };
 		5677542C2B70E55C0094EB8C /* CurrentUserDataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5677542B2B70E55C0094EB8C /* CurrentUserDataProvider.swift */; };
 		5677542E2B70E5900094EB8C /* FirebaseCurrentUserDataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5677542D2B70E5900094EB8C /* FirebaseCurrentUserDataProvider.swift */; };
 		567754372B7184640094EB8C /* UserAccountDeleter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 567754362B7184640094EB8C /* UserAccountDeleter.swift */; };
 		567754392B7194900094EB8C /* FirebaseUserAccountDeleter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 567754382B7194900094EB8C /* FirebaseUserAccountDeleter.swift */; };
 		567D1D7B2C942F5000AC990A /* ArrayExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 567D1D7A2C942F5000AC990A /* ArrayExtensions.swift */; };
-		567D1D7C2C942F5000AC990A /* ArrayExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 567D1D7A2C942F5000AC990A /* ArrayExtensions.swift */; };
 		567D1D7E2C94E5FB00AC990A /* UserBio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 567D1D7D2C94E5FB00AC990A /* UserBio.swift */; };
-		567D1D7F2C94E5FB00AC990A /* UserBio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 567D1D7D2C94E5FB00AC990A /* UserBio.swift */; };
 		567D1D812C95869600AC990A /* WhyCarnivore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 567D1D802C95869600AC990A /* WhyCarnivore.swift */; };
-		567D1D822C95869600AC990A /* WhyCarnivore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 567D1D802C95869600AC990A /* WhyCarnivore.swift */; };
 		567D1D842C958E2B00AC990A /* CarnivoreSince.swift in Sources */ = {isa = PBXBuildFile; fileRef = 567D1D832C958E2B00AC990A /* CarnivoreSince.swift */; };
-		567D1D852C958E2B00AC990A /* CarnivoreSince.swift in Sources */ = {isa = PBXBuildFile; fileRef = 567D1D832C958E2B00AC990A /* CarnivoreSince.swift */; };
 		568BAB152E909A2A0061E440 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = 568BAB142E909A2A0061E440 /* FirebaseAnalytics */; };
 		568BAB172E909A2A0061E440 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 568BAB162E909A2A0061E440 /* FirebaseAuth */; };
 		568BAB192E909A2A0061E440 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 568BAB182E909A2A0061E440 /* FirebaseFirestore */; };
@@ -86,49 +62,35 @@
 		568BAB2D2E909C980061E440 /* SwiftUIFlowLayout in Frameworks */ = {isa = PBXBuildFile; productRef = 568BAB2C2E909C980061E440 /* SwiftUIFlowLayout */; };
 		568BAB302E909D440061E440 /* YPImagePicker in Frameworks */ = {isa = PBXBuildFile; productRef = 568BAB2F2E909D440061E440 /* YPImagePicker */; };
 		568F727D2C7699B7005D16C6 /* FirebasePostImageStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 568F727C2C7699B7005D16C6 /* FirebasePostImageStorage.swift */; };
-		568F727E2C7699B7005D16C6 /* FirebasePostImageStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 568F727C2C7699B7005D16C6 /* FirebasePostImageStorage.swift */; };
 		568F72802C7700BD005D16C6 /* UIImageExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 568F727F2C7700BD005D16C6 /* UIImageExtensions.swift */; };
-		568F72812C7700BD005D16C6 /* UIImageExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 568F727F2C7700BD005D16C6 /* UIImageExtensions.swift */; };
-		568F72862C781A05005D16C6 /* Post.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56E305062B4A982E0098079A /* Post.swift */; };
 		568F72882C781EAE005D16C6 /* StringExtensionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 568F72872C781EAE005D16C6 /* StringExtensionsTests.swift */; };
 		568F729D2C794E81005D16C6 /* Resource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 568F729C2C794E81005D16C6 /* Resource.swift */; };
-		568F729E2C794E82005D16C6 /* Resource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 568F729C2C794E81005D16C6 /* Resource.swift */; };
 		568F72AB2C79AAE1005D16C6 /* FirestoreFavoritersRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 568F72AA2C79AAE1005D16C6 /* FirestoreFavoritersRepository.swift */; };
 		568F72D42C7E635D005D16C6 /* Square.swift in Sources */ = {isa = PBXBuildFile; fileRef = 568F72D32C7E635D005D16C6 /* Square.swift */; };
 		568F72F12C7FB9F3005D16C6 /* AppVersion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 568F72F02C7FB9F3005D16C6 /* AppVersion.swift */; };
-		568F72F22C7FB9F3005D16C6 /* AppVersion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 568F72F02C7FB9F3005D16C6 /* AppVersion.swift */; };
 		568F730A2C800C66005D16C6 /* ResourceTag.swift in Sources */ = {isa = PBXBuildFile; fileRef = 568F73092C800C66005D16C6 /* ResourceTag.swift */; };
-		568F730B2C800C66005D16C6 /* ResourceTag.swift in Sources */ = {isa = PBXBuildFile; fileRef = 568F73092C800C66005D16C6 /* ResourceTag.swift */; };
 		568F730D2C800DCE005D16C6 /* ResourceTagTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 568F730C2C800DCE005D16C6 /* ResourceTagTests.swift */; };
 		568F73262C8077C7005D16C6 /* FirebaseArticleRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 568F73252C8077C7005D16C6 /* FirebaseArticleRepository.swift */; };
 		568F73282C8077DC005D16C6 /* FirebaseArticleDoc.swift in Sources */ = {isa = PBXBuildFile; fileRef = 568F73272C8077DC005D16C6 /* FirebaseArticleDoc.swift */; };
 		568F73472C824D98005D16C6 /* SearchKeyword.swift in Sources */ = {isa = PBXBuildFile; fileRef = 568F73462C824D98005D16C6 /* SearchKeyword.swift */; };
-		568F73482C824D98005D16C6 /* SearchKeyword.swift in Sources */ = {isa = PBXBuildFile; fileRef = 568F73462C824D98005D16C6 /* SearchKeyword.swift */; };
 		568F734A2C824EC7005D16C6 /* SearchKeywordTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 568F73492C824EC7005D16C6 /* SearchKeywordTests.swift */; };
 		568F734C2C8250EA005D16C6 /* ResourceSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 568F734B2C8250EA005D16C6 /* ResourceSummary.swift */; };
-		568F734D2C8250EA005D16C6 /* ResourceSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 568F734B2C8250EA005D16C6 /* ResourceSummary.swift */; };
 		568F734F2C82516C005D16C6 /* ResourceSummaryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 568F734E2C82516C005D16C6 /* ResourceSummaryTests.swift */; };
 		568F73542C825A61005D16C6 /* ResourceCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 568F73532C825A61005D16C6 /* ResourceCategory.swift */; };
-		568F73552C825A61005D16C6 /* ResourceCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 568F73532C825A61005D16C6 /* ResourceCategory.swift */; };
 		568F73572C825FE8005D16C6 /* ResourceCategoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 568F73562C825FE8005D16C6 /* ResourceCategoryTests.swift */; };
 		568F73622C82CB30005D16C6 /* FirebaseResourceCategoryDoc.swift in Sources */ = {isa = PBXBuildFile; fileRef = 568F73612C82CB30005D16C6 /* FirebaseResourceCategoryDoc.swift */; };
 		568F73642C82CB44005D16C6 /* FirebaseResourceCategoryRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 568F73632C82CB44005D16C6 /* FirebaseResourceCategoryRepository.swift */; };
-		569A9A902C90DECE0021F5EC /* UserAuthState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56B88A0F2B6C50AE00C4C0DB /* UserAuthState.swift */; };
 		569A9A932C90E01B0021F5EC /* IsPublisherChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 569A9A922C90E01B0021F5EC /* IsPublisherChecker.swift */; };
-		569A9A942C90E01B0021F5EC /* IsPublisherChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 569A9A922C90E01B0021F5EC /* IsPublisherChecker.swift */; };
 		569A9AA62C923DF00021F5EC /* ArticleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 569A9AA52C923DF00021F5EC /* ArticleTests.swift */; };
 		569A9AA92C924EA50021F5EC /* DailyUserEngagementService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 569A9AA82C924EA50021F5EC /* DailyUserEngagementService.swift */; };
 		569A9AAC2C92761F0021F5EC /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 569A9AAB2C92761F0021F5EC /* NotificationService.swift */; };
-		569A9AAD2C92761F0021F5EC /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 569A9AAB2C92761F0021F5EC /* NotificationService.swift */; };
 		569A9ABD2C92DFBA0021F5EC /* FirebasePublishersRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 569A9ABC2C92DFBA0021F5EC /* FirebasePublishersRepository.swift */; };
 		569A9AC02C92E5AE0021F5EC /* FirebaseAdminRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 569A9ABF2C92E5AE0021F5EC /* FirebaseAdminRepository.swift */; };
 		569A9AC22C9391390021F5EC /* Username.swift in Sources */ = {isa = PBXBuildFile; fileRef = 569A9AC12C9391390021F5EC /* Username.swift */; };
-		569A9AC32C9391390021F5EC /* Username.swift in Sources */ = {isa = PBXBuildFile; fileRef = 569A9AC12C9391390021F5EC /* Username.swift */; };
+		5C7A11E12F10A3B400D1E2F3 /* ReviewRequestTriggerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C7A11E02F10A3B400D1E2F3 /* ReviewRequestTriggerTests.swift */; };
 		569A9AC52C9391640021F5EC /* UsernameTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 569A9AC42C9391640021F5EC /* UsernameTests.swift */; };
 		569A9ACD2C93A9A70021F5EC /* SubscriptionLevelProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 569A9ACC2C93A9A70021F5EC /* SubscriptionLevelProvider.swift */; };
-		569A9ACE2C93A9A70021F5EC /* SubscriptionLevelProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 569A9ACC2C93A9A70021F5EC /* SubscriptionLevelProvider.swift */; };
 		E5DB03320474ADEFDC8E340C /* CarnivorePlusEntitlementService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 493BA648D864B3302ABA1F0F /* CarnivorePlusEntitlementService.swift */; };
-		767CEA1523098DBB1213B01A /* CarnivorePlusEntitlementService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 493BA648D864B3302ABA1F0F /* CarnivorePlusEntitlementService.swift */; };
 		D8B1B696671F3AE6A5511C8C /* FirebaseCarnivorePlusEntitlementService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 676030B8FB2D1BEDF6537B06 /* FirebaseCarnivorePlusEntitlementService.swift */; };
 		56A6D0D22B835593003B27E5 /* FirebaseFeedItemRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56A6D0D12B835593003B27E5 /* FirebaseFeedItemRepository.swift */; };
 		56A6D0D42B8355A7003B27E5 /* FirestoreFeedItemDoc.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56A6D0D32B8355A7003B27E5 /* FirestoreFeedItemDoc.swift */; };
@@ -151,17 +113,11 @@
 		56B88A742B70DCCE00C4C0DB /* FirestoreUserDataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56B88A732B70DCCE00C4C0DB /* FirestoreUserDataProvider.swift */; };
 		56B88A772B70DCFD00C4C0DB /* UserDataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56B88A762B70DCFD00C4C0DB /* UserDataProvider.swift */; };
 		56D4709F2C8A3CCF00F48A64 /* ResourceCreatedActivityTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56D4709E2C8A3CCF00F48A64 /* ResourceCreatedActivityTracker.swift */; };
-		56D470A02C8A3CCF00F48A64 /* ResourceCreatedActivityTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56D4709E2C8A3CCF00F48A64 /* ResourceCreatedActivityTracker.swift */; };
 		56D470AF2C8BA1C500F48A64 /* TimeFrame.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56D470AE2C8BA1C500F48A64 /* TimeFrame.swift */; };
-		56D470B02C8BA1C500F48A64 /* TimeFrame.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56D470AE2C8BA1C500F48A64 /* TimeFrame.swift */; };
 		56D470BB2C8EDE8F00F48A64 /* IsAdminChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56D470BA2C8EDE8F00F48A64 /* IsAdminChecker.swift */; };
-		56D470BC2C8EDE8F00F48A64 /* IsAdminChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56D470BA2C8EDE8F00F48A64 /* IsAdminChecker.swift */; };
 		56D470C72C8F930200F48A64 /* NonEmptyString.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56D470C62C8F930200F48A64 /* NonEmptyString.swift */; };
-		56D470C82C8F930200F48A64 /* NonEmptyString.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56D470C62C8F930200F48A64 /* NonEmptyString.swift */; };
 		56D470CB2C8F93DC00F48A64 /* FeaturedSectionTitle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56D470CA2C8F93DC00F48A64 /* FeaturedSectionTitle.swift */; };
-		56D470CC2C8F93DC00F48A64 /* FeaturedSectionTitle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56D470CA2C8F93DC00F48A64 /* FeaturedSectionTitle.swift */; };
 		56D470CE2C8F95FC00F48A64 /* FeaturedSectionDescription.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56D470CD2C8F95FC00F48A64 /* FeaturedSectionDescription.swift */; };
-		56D470CF2C8F95FC00F48A64 /* FeaturedSectionDescription.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56D470CD2C8F95FC00F48A64 /* FeaturedSectionDescription.swift */; };
 		56D470D92C8FD5C800F48A64 /* FirebaseFeaturedArticlesDoc.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56D470D82C8FD5C800F48A64 /* FirebaseFeaturedArticlesDoc.swift */; };
 		56D470DB2C8FD5D400F48A64 /* FirebaseFeaturedArticlesRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56D470DA2C8FD5D400F48A64 /* FirebaseFeaturedArticlesRepository.swift */; };
 		56E305072B4A982E0098079A /* Post.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56E305062B4A982E0098079A /* Post.swift */; };
@@ -170,7 +126,6 @@
 		56E305642B4BF7890098079A /* MockDependencyConfigurator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56E305632B4BF7890098079A /* MockDependencyConfigurator.swift */; };
 		56E305682B4BF83C0098079A /* PreviewContainerWithSetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56E305672B4BF83C0098079A /* PreviewContainerWithSetup.swift */; };
 		56ECA3372C996E62003412A2 /* SearchKeywordSetExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56ECA3362C996E62003412A2 /* SearchKeywordSetExtensions.swift */; };
-		56ECA3382C996E62003412A2 /* SearchKeywordSetExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56ECA3362C996E62003412A2 /* SearchKeywordSetExtensions.swift */; };
 		56F213912B74293F009DB057 /* FirestoreFavoriterDoc.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56F213902B74293F009DB057 /* FirestoreFavoriterDoc.swift */; };
 		56F213942B742B1B009DB057 /* DocumentReferenceExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56F213932B742B1B009DB057 /* DocumentReferenceExtensions.swift */; };
 /* End PBXBuildFile section */
@@ -258,6 +213,7 @@
 		569A9ABC2C92DFBA0021F5EC /* FirebasePublishersRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebasePublishersRepository.swift; sourceTree = "<group>"; };
 		569A9ABF2C92E5AE0021F5EC /* FirebaseAdminRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseAdminRepository.swift; sourceTree = "<group>"; };
 		569A9AC12C9391390021F5EC /* Username.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Username.swift; sourceTree = "<group>"; };
+		5C7A11E02F10A3B400D1E2F3 /* ReviewRequestTriggerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewRequestTriggerTests.swift; sourceTree = "<group>"; };
 		569A9AC42C9391640021F5EC /* UsernameTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsernameTests.swift; sourceTree = "<group>"; };
 		569A9ACC2C93A9A70021F5EC /* SubscriptionLevelProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionLevelProvider.swift; sourceTree = "<group>"; };
 		493BA648D864B3302ABA1F0F /* CarnivorePlusEntitlementService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarnivorePlusEntitlementService.swift; sourceTree = "<group>"; };
@@ -301,78 +257,9 @@
 		56F213932B742B1B009DB057 /* DocumentReferenceExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentReferenceExtensions.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
-/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		56802C0E2EA39D4100B6234C /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				ResourceMetadataViews/CommentCount/CommentCountProvider.swift,
-				ResourceMetadataViews/FavoriteCount/FavoriteCountProvider.swift,
-				ResourceOptionsMenu/ExtraOptionsButton/Workers/ResourceDeleter.swift,
-				ResourceOptionsMenu/FavoriteButton/FavoriteButtonModel.swift,
-				ResourceOptionsMenu/FavoriteButton/Workers/ResourceFavoriter.swift,
-			);
-			target = 563BC6EA2B78BDC5008F3C50 /* Carnivore Diet Guide Tests */;
-		};
-		56B36CA82E9A638B0070DF04 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Admin/AddArticleCitations/ArticleCitationAdder.swift,
-				Admin/FeaturedArticlesCreator/FeaturedArticlesPoster/FeaturedArticlesPoster.swift,
-				Admin/SeedArticleFavoriting/SeedArticleFavoriter_ForProd.swift,
-				Admin/SeedArticleFavoriting/SeedArticleFavoriter.swift,
-				Admin/SeedRecipeFavoriting/SeedRecipeFavoriter.swift,
-				Admin/SeedUserCreator/SeedUserCreator.swift,
-				AppContent/ContentAuthenticationProvider.swift,
-				ArticleDetail/Workers/IndividualArticleFetcher.swift,
-				CommentSection/CommentSectionView/CommentSectionViewModel.swift,
-				CommentSection/Workers/CommentProvider.swift,
-				CommentSection/Workers/CommentReporter.swift,
-				CommentSection/Workers/CommentSender.swift,
-				CreateContent/ContentData.swift,
-				CreateContent/CreateArticleMetadata/ArticleMetadata.swift,
-				CreateContent/CreateArticleMetadata/CreateArticleMetadataViewModel.swift,
-				CreateContent/CreateRecipeMetadata/RecipeMetadata.swift,
-				CreateContent/ReviewNewRecipe/NewRecipeData.swift,
-				CreateContent/SelectAuthor/PublishersFetcher.swift,
-				CreateContent/SelectCategory/ResourceCategoryProvider.swift,
-				CreateContent/Workers/ArticlePoster.swift,
-				CreateContent/Workers/PostImageUploader.swift,
-				CreateContent/Workers/PostPoster.swift,
-				CreateContent/Workers/RecipePoster.swift,
-				EditUserProfile/PrivacyPolicy.swift,
-				EditUserProfile/TermsOfService.swift,
-				EditUserProfile/Workers/UserDataSaver.swift,
-				EditUserProfile/Workers/UsernameAvailabilityChecker.swift,
-				FeaturedArticles/FeaturedArticles.swift,
-				FeaturedArticles/FeaturedArticlesCache/FeaturedArticlesCache.swift,
-				FeaturedArticles/FeaturedArticlesCache/FeaturedArticlesCacheEntry.swift,
-				FeaturedArticles/FeaturedArticlesFetcher/FeaturedArticlesFetcher.swift,
-				Feed/FeedItemView/FeedItem.swift,
-				KnowledgeBase/Domain/Article.swift,
-				KnowledgeBase/Domain/ArticleCacheEntry.swift,
-				KnowledgeBase/Domain/ArticleLibrary.swift,
-				KnowledgeBase/Workers/ArticleCollectionFetcher.swift,
-				PostDetail/Workers/PostFetcher.swift,
-				Posts/Workers/PostsFetcher.swift,
-				RecipeDetail/Workers/IndividualRecipeFetcher.swift,
-				Recipes/Domain/BasicNutritionInfo.swift,
-				Recipes/Domain/Recipe.swift,
-				Recipes/Domain/RecipeCacheEntry.swift,
-				Recipes/Domain/RecipeLibrary.swift,
-				Recipes/Workers/RecipeCollectionFetcher.swift,
-				Settings/Workers/ArticleCacheResetter.swift,
-				Settings/Workers/RecipeCacheResetter.swift,
-				UserProfile/PostCountStat/PostCountProvider.swift,
-				UserProfile/UserProfileViewModel.swift,
-				UserProfile/Workers/UserProfileSignOutService.swift,
-			);
-			target = 563BC6EA2B78BDC5008F3C50 /* Carnivore Diet Guide Tests */;
-		};
-/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
-
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		56802BDB2EA39D4100B6234C /* Views */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (56802C0E2EA39D4100B6234C /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Views; sourceTree = "<group>"; };
-		56B36C052E9A638B0070DF04 /* Scenes */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (56B36CA82E9A638B0070DF04 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Scenes; sourceTree = "<group>"; };
+		56802BDB2EA39D4100B6234C /* Views */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Views; sourceTree = "<group>"; };
+		56B36C052E9A638B0070DF04 /* Scenes */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Scenes; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -576,6 +463,7 @@
 				568F73562C825FE8005D16C6 /* ResourceCategoryTests.swift */,
 				569A9AA52C923DF00021F5EC /* ArticleTests.swift */,
 				569A9AC42C9391640021F5EC /* UsernameTests.swift */,
+				5C7A11E02F10A3B400D1E2F3 /* ReviewRequestTriggerTests.swift */,
 			);
 			path = Domain;
 			sourceTree = "<group>";
@@ -1113,63 +1001,18 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				568F730B2C800C66005D16C6 /* ResourceTag.swift in Sources */,
-				569A9AAD2C92761F0021F5EC /* NotificationService.swift in Sources */,
-				5622EAB02C70A8B800FE9C36 /* CurrentUserIdProvider.swift in Sources */,
-				569A9A902C90DECE0021F5EC /* UserAuthState.swift in Sources */,
-				5622EAB42C70A95D00FE9C36 /* UI.swift in Sources */,
-				563BC70F2B7B65D9008F3C50 /* PopularResources.swift in Sources */,
-				56D470CC2C8F93DC00F48A64 /* FeaturedSectionTitle.swift in Sources */,
-				568F73482C824D98005D16C6 /* SearchKeyword.swift in Sources */,
-				568F72F22C7FB9F3005D16C6 /* AppVersion.swift in Sources */,
-				5673D9FD2CA34402007833E0 /* ResourceOnDeviceWasViewedFlagger.swift in Sources */,
-				568F727E2C7699B7005D16C6 /* FirebasePostImageStorage.swift in Sources */,
 				568F734A2C824EC7005D16C6 /* SearchKeywordTests.swift in Sources */,
-				568F734D2C8250EA005D16C6 /* ResourceSummary.swift in Sources */,
-				56103D062CAC7B6C00035D7B /* FirebaseAnalyticsAnalytics.swift in Sources */,
-				56103CFF2CAB637C00035D7B /* RemoteUserDataFetcher.swift in Sources */,
 				565CFEC62C88FC6E00CBEEAC /* CacheTests.swift in Sources */,
 				568F734F2C82516C005D16C6 /* ResourceSummaryTests.swift in Sources */,
-				56D470BC2C8EDE8F00F48A64 /* IsAdminChecker.swift in Sources */,
-				5622EAB92C70AC1600FE9C36 /* ResourceCommentActivityTracker.swift in Sources */,
 				563BC71C2B7CB6D8008F3C50 /* CookTimeFormatterTests.swift in Sources */,
 				569A9AA62C923DF00021F5EC /* ArticleTests.swift in Sources */,
-				5622EAAC2C70A71400FE9C36 /* Comment.swift in Sources */,
-				5622EADB2C755F9200FE9C36 /* UserDataProvider.swift in Sources */,
-				56103D032CAC7AD900035D7B /* Analytics.swift in Sources */,
-				568F73552C825A61005D16C6 /* ResourceCategory.swift in Sources */,
-				56D470CF2C8F95FC00F48A64 /* FeaturedSectionDescription.swift in Sources */,
-				565CFEC42C88FC4F00CBEEAC /* Cache.swift in Sources */,
-				569A9AC32C9391390021F5EC /* Username.swift in Sources */,
 				568F72882C781EAE005D16C6 /* StringExtensionsTests.swift in Sources */,
 				568F73572C825FE8005D16C6 /* ResourceCategoryTests.swift in Sources */,
-				569A9A942C90E01B0021F5EC /* IsPublisherChecker.swift in Sources */,
-				565CFEBC2C87D46000CBEEAC /* SearchResult.swift in Sources */,
 				563BC70E2B7B65D1008F3C50 /* PopularResourcesTests.swift in Sources */,
-				56D470B02C8BA1C500F48A64 /* TimeFrame.swift in Sources */,
-				56D470A02C8A3CCF00F48A64 /* ResourceCreatedActivityTracker.swift in Sources */,
-				567D1D822C95869600AC990A /* WhyCarnivore.swift in Sources */,
-				56ECA3382C996E62003412A2 /* SearchKeywordSetExtensions.swift in Sources */,
 				569A9AC52C9391640021F5EC /* UsernameTests.swift in Sources */,
-				567D1D852C958E2B00AC990A /* CarnivoreSince.swift in Sources */,
-				5622EADD2C755FAD00FE9C36 /* PersonName.swift in Sources */,
-				04C967B5CD6B6D4A61D8710F /* ValueOf.swift in Sources */,
-				56103CFC2CAB62D400035D7B /* LocalUserDataFetcher.swift in Sources */,
-				568F72862C781A05005D16C6 /* Post.swift in Sources */,
-				563BC7192B7CB67F008F3C50 /* CookTimeFormatter.swift in Sources */,
-				567D1D7F2C94E5FB00AC990A /* UserBio.swift in Sources */,
-				5673D9FA2C9B920B007833E0 /* TextError.swift in Sources */,
-				5622EADA2C755F8C00FE9C36 /* UserData.swift in Sources */,
-				563BC6F82B78BE31008F3C50 /* DateExtensions.swift in Sources */,
+				5C7A11E12F10A3B400D1E2F3 /* ReviewRequestTriggerTests.swift in Sources */,
 				563BC6FA2B78BE3E008F3C50 /* DateExtensionsTests.swift in Sources */,
 				568F730D2C800DCE005D16C6 /* ResourceTagTests.swift in Sources */,
-				569A9ACE2C93A9A70021F5EC /* SubscriptionLevelProvider.swift in Sources */,
-				767CEA1523098DBB1213B01A /* CarnivorePlusEntitlementService.swift in Sources */,
-				568F72812C7700BD005D16C6 /* UIImageExtensions.swift in Sources */,
-				567D1D7C2C942F5000AC990A /* ArrayExtensions.swift in Sources */,
-				5622EABA2C70AC5300FE9C36 /* StringExtensions.swift in Sources */,
-				568F729E2C794E82005D16C6 /* Resource.swift in Sources */,
-				56D470C82C8F930200F48A64 /* NonEmptyString.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

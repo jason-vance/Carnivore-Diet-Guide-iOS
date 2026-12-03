@@ -6,6 +6,7 @@
 //
 
 import XCTest
+@testable import Carnivore_Diet_Guide
 
 final class StringExtensionsTests: XCTestCase {
     

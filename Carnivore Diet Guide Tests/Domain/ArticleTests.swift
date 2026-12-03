@@ -6,6 +6,7 @@
 //
 
 import XCTest
+@testable import Carnivore_Diet_Guide
 
 final class ArticleTests: XCTestCase {
     
@@ -21,7 +22,8 @@ final class ArticleTests: XCTestCase {
             summary: .init("The article summary")!,
             markdownContent: "Content",
             publicationDate: Article.sample.publicationDate,
-            categories: Article.sample.categories
+            categories: Article.sample.categories,
+            citations: []
         )
         
         let relevance = article.keywords.relevanceTo(Set([keyword]))
@@ -40,7 +42,8 @@ final class ArticleTests: XCTestCase {
             summary: .init("The article summary with title")!,
             markdownContent: "Content title",
             publicationDate: Article.sample.publicationDate,
-            categories: Article.sample.categories
+            categories: Article.sample.categories,
+            citations: []
         )
         
         let relevance = article.keywords.relevanceTo(keywords)
