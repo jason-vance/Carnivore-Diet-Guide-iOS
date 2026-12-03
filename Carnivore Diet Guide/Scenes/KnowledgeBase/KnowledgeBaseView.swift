@@ -30,6 +30,7 @@ struct KnowledgeBaseView: View {
                     }
                 }
                 .scrollIndicators(.hidden)
+                .refreshable { await iocContainer.resolve(ArticleLibrary.self)?.refresh() }
             }
             .background(Color.background)
             .navigationDestination(for: Article.self) { article in

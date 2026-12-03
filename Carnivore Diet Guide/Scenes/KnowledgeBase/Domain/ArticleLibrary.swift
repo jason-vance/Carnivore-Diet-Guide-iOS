@@ -7,6 +7,7 @@
 
 import Foundation
 import Combine
+import UIKit
 
 class ArticleLibrary {
     
@@ -39,6 +40,12 @@ class ArticleLibrary {
     
     private var userStateSub: AnyCancellable? = nil
     private var articleDeletedSub: AnyCancellable? = nil
+    private var appForegroundSub: AnyCancellable? = nil
+    private var lastFetchDate: Date = .distantPast
+    
+    /// Coming back to the app sooner than this after the last fetch doesn't fetch again. Each fetch reads the
+    /// categories and a cursor document from Firestore, so app switching shouldn't repeat it every time.
+    private static let foregroundRefreshInterval: TimeInterval = 5 * 60
 
     private let articleCache = Cache.readFromDiskOrDefault(ArticleCache.self, withName: ArticleLibrary.cacheName)
     
@@ -88,6 +95,7 @@ class ArticleLibrary {
         
         listenToUserAuthState()
         listenForDeletedArticles()
+        listenForAppForeground()
     }
     
     private func onUpdate(authState: UserAuthState) {
@@ -113,6 +121,29 @@ class ArticleLibrary {
             .sink(receiveValue: removeArticleMatching(resource:))
     }
     
+    /// Otherwise the library only fetches at launch, and anything published while the app sat in the background
+    /// wouldn't show up until the app was force closed.
+    private func listenForAppForeground() {
+        appForegroundSub = NotificationCenter.default
+            .publisher(for: UIApplication.willEnterForegroundNotification)
+            .sink { [weak self] _ in
+                guard let self, Date.now.timeIntervalSince(lastFetchDate) >= Self.foregroundRefreshInterval else { return }
+                Task { await self.refresh() }
+            }
+    }
+    
+    /// Fetches articles published since the last fetch and lets in scheduled ones whose date has come. Called when
+    /// the app comes back to the foreground and on pull to refresh.
+    public func refresh() async {
+        guard isLoggedIn else { return }
+        lastFetchDate = .now
+        try? await fetchNewerArticles()
+        try? await fetchOlderArticles()
+        // The published articles publisher filters by date when the library changes, so send it again even when
+        // nothing new came in.
+        articlesSubject.send(articlesSubject.value)
+    }
+    
     public func resetArticleCache() {
         articleCache.removeAll()
         try? articleCache.saveToDisk(withName: Self.cacheName)
@@ -126,15 +157,26 @@ class ArticleLibrary {
         articleCache[resource.id] = nil
         removedArticleSubject.send(article)
         
-        try? articleCache.saveToDisk(withName: Self.cacheName)
+        saveCacheToDisk()
     }
     
     private func addToLibrary(articles: [Article]) {
+        guard !articles.isEmpty else { return }
         articles.forEach {
             articlesSubject.value[$0.id] = $0
             articleCache[$0.id] = .from($0)
         }
         
+        saveCacheToDisk()
+    }
+    
+    /// The cache is an NSCache, which the system can empty while the app is in the background, so whatever the
+    /// library has that it lost goes back in before saving. Otherwise a refresh after a trip to the background
+    /// would save an empty cache, and the next launch would fetch every article again.
+    private func saveCacheToDisk() {
+        for article in articlesSubject.value.values where articleCache[article.id] == nil {
+            articleCache[article.id] = .from(article)
+        }
         try? articleCache.saveToDisk(withName: Self.cacheName)
     }
     
@@ -143,6 +185,7 @@ class ArticleLibrary {
         
         Task {
             guard isLoggedIn else { return }
+            lastFetchDate = .now
             try? await fetchNewerArticles()
             try? await fetchOlderArticles()
         }
@@ -171,6 +214,8 @@ class ArticleLibrary {
                 print("ArticleLibrary.fetchNewerArticles found \(fetchedArticles.count) articles")
             } catch {
                 print("ArticleLibrary.fetchNewerArticles failed. \(error.localizedDescription)")
+                // Stop rather than retry straight away, forever. The next refresh tries again.
+                canFetchMore = false
             }
         }
     }
@@ -193,6 +238,8 @@ class ArticleLibrary {
                 print("ArticleLibrary.fetchOlderArticles found \(fetchedArticles.count) articles")
             } catch {
                 print("ArticleLibrary.fetchOlderArticles failed. \(error.localizedDescription)")
+                // Stop rather than retry straight away, forever. The next refresh tries again.
+                canFetchMore = false
             }
         }
     }

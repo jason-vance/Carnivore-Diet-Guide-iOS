@@ -60,6 +60,7 @@ struct RecipesView: View {
                         .padding()
                 }
                 .scrollIndicators(.hidden)
+                .refreshable { await recipeLibrary.refresh() }
             }
             .background(Color.background)
             .navigationDestination(for: Recipe.self) { recipe in

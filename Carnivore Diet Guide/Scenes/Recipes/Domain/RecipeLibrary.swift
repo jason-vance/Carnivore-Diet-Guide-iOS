@@ -7,6 +7,7 @@
 
 import Foundation
 import Combine
+import UIKit
 
 class RecipeLibrary {
     
@@ -39,6 +40,12 @@ class RecipeLibrary {
     
     private var userStateSub: AnyCancellable? = nil
     private var recipeDeletedSub: AnyCancellable? = nil
+    private var appForegroundSub: AnyCancellable? = nil
+    private var lastFetchDate: Date = .distantPast
+    
+    /// Coming back to the app sooner than this after the last fetch doesn't fetch again. Each fetch reads the
+    /// categories and a cursor document from Firestore, so app switching shouldn't repeat it every time.
+    private static let foregroundRefreshInterval: TimeInterval = 5 * 60
 
     private let recipeCache = Cache.readFromDiskOrDefault(RecipeCache.self, withName: RecipeLibrary.cacheName)
     
@@ -88,6 +95,7 @@ class RecipeLibrary {
         
         listenToUserAuthState()
         listenForDeletedRecipes()
+        listenForAppForeground()
     }
     
     private func onUpdate(authState: UserAuthState) {
@@ -113,6 +121,29 @@ class RecipeLibrary {
             .sink(receiveValue: removeRecipeMatching(resource:))
     }
     
+    /// Otherwise the library only fetches at launch, and anything published while the app sat in the background
+    /// wouldn't show up until the app was force closed.
+    private func listenForAppForeground() {
+        appForegroundSub = NotificationCenter.default
+            .publisher(for: UIApplication.willEnterForegroundNotification)
+            .sink { [weak self] _ in
+                guard let self, Date.now.timeIntervalSince(lastFetchDate) >= Self.foregroundRefreshInterval else { return }
+                Task { await self.refresh() }
+            }
+    }
+    
+    /// Fetches recipes published since the last fetch and lets in scheduled ones whose date has come. Called when
+    /// the app comes back to the foreground and on pull to refresh.
+    public func refresh() async {
+        guard isLoggedIn else { return }
+        lastFetchDate = .now
+        try? await fetchNewerRecipes()
+        try? await fetchOlderRecipes()
+        // The published recipes publisher filters by date when the library changes, so send it again even when
+        // nothing new came in.
+        recipesSubject.send(recipesSubject.value)
+    }
+    
     public func resetRecipeCache() {
         recipeCache.removeAll()
         try? recipeCache.saveToDisk(withName: Self.cacheName)
@@ -126,15 +157,26 @@ class RecipeLibrary {
         recipeCache[resource.id] = nil
         removedRecipeSubject.send(recipe)
         
-        try? recipeCache.saveToDisk(withName: Self.cacheName)
+        saveCacheToDisk()
     }
     
     private func addToLibrary(recipes: [Recipe]) {
+        guard !recipes.isEmpty else { return }
         recipes.forEach {
             recipesSubject.value[$0.id] = $0
             recipeCache[$0.id] = .from($0)
         }
         
+        saveCacheToDisk()
+    }
+    
+    /// The cache is an NSCache, which the system can empty while the app is in the background, so whatever the
+    /// library has that it lost goes back in before saving. Otherwise a refresh after a trip to the background
+    /// would save an empty cache, and the next launch would fetch every recipe again.
+    private func saveCacheToDisk() {
+        for recipe in recipesSubject.value.values where recipeCache[recipe.id] == nil {
+            recipeCache[recipe.id] = .from(recipe)
+        }
         try? recipeCache.saveToDisk(withName: Self.cacheName)
     }
     
@@ -143,6 +185,7 @@ class RecipeLibrary {
         
         Task {
             guard isLoggedIn else { return }
+            lastFetchDate = .now
             try? await fetchNewerRecipes()
             try? await fetchOlderRecipes()
         }
@@ -171,6 +214,8 @@ class RecipeLibrary {
                 print("RecipeLibrary.fetchNewerRecipes found \(fetchedRecipes.count) recipes")
             } catch {
                 print("RecipeLibrary.fetchNewerRecipes failed. \(error.localizedDescription)")
+                // Stop rather than retry straight away, forever. The next refresh tries again.
+                canFetchMore = false
             }
         }
     }
@@ -193,6 +238,8 @@ class RecipeLibrary {
                 print("RecipeLibrary.fetchOlderRecipes found \(fetchedRecipes.count) recipes")
             } catch {
                 print("RecipeLibrary.fetchOlderRecipes failed. \(error.localizedDescription)")
+                // Stop rather than retry straight away, forever. The next refresh tries again.
+                canFetchMore = false
             }
         }
     }
