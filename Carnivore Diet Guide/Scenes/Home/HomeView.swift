@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import StoreKit
 import SwinjectAutoregistration
 
 struct HomeView: View {
@@ -20,6 +21,8 @@ struct HomeView: View {
     @State private var openedTabs: Set<HomeMenuBar.HomeMenuTab> = []
     /// The big moment being celebrated over everything else.
     @State private var celebration: Celebration?
+    @Environment(\.requestReview) private var requestReview
+    @AppStorage(ReviewRequestTrigger.lastRequestedDateKey) private var lastReviewRequestTimestamp: Double = 0
 
     private enum Celebration: Equatable {
         case milestone(ProgramMilestone)
@@ -35,10 +38,29 @@ struct HomeView: View {
     }
 
     private func endCelebration() {
-        if case .milestone(let milestone) = celebration, milestone.isFinish {
-            selectedTab = .program
+        if case .milestone(let milestone) = celebration {
+            if milestone.isFinish {
+                selectedTab = .program
+            }
+            requestReview(after: milestone)
         }
         withAnimation(.easeOut(duration: 0.25)) { celebration = nil }
+    }
+
+    /// Asks for an App Store rating once a milestone celebration has faded, while the user is feeling the win (see
+    /// `ReviewRequestTrigger`).
+    private func requestReview(after milestone: ProgramMilestone) {
+        let lastRequestedDate = lastReviewRequestTimestamp > 0 ? Date(timeIntervalSince1970: lastReviewRequestTimestamp) : nil
+        guard ReviewRequestTrigger.shouldRequestAfterProgramMilestone(lastRequestedDate: lastRequestedDate) else { return }
+
+        // Marked now, like the reading prompt, so nothing else asks while this one waits.
+        lastReviewRequestTimestamp = Date.now.timeIntervalSince1970
+        Task { @MainActor in
+            // Let the celebration fade out first so the prompt doesn't land on top of it.
+            try? await Task.sleep(for: .milliseconds(600))
+            iocContainer.resolve(Analytics.self)?.logReviewRequested(afterProgramMilestoneDay: milestone.day)
+            requestReview()
+        }
     }
 
     private func isBuilt(_ tab: HomeMenuBar.HomeMenuTab) -> Bool {

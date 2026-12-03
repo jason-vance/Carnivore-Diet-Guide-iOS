@@ -7,11 +7,15 @@
 
 import Foundation
 
-/// When to show Apple's rating prompt: once someone has read at least 5 different articles or
-/// recipes, across at least 2 days, and has just come back to a list from one. By then they've
-/// gotten what the app is for more than once, so the rating reflects real use rather than a first
-/// impression. (It used to fire seconds after onboarding, before anything had been read.)
-/// Matches Nutrient Logger's `ReviewRequestTrigger`.
+/// When to show Apple's rating prompt. There are two moments:
+/// - Reading: once someone has read at least 5 different articles or recipes, across at least 2
+///   days, and has just come back to a list from one. By then they've gotten what the app is for
+///   more than once, so the rating reflects real use rather than a first impression. (It used to
+///   fire seconds after onboarding, before anything had been read.) Matches Nutrient Logger's
+///   `ReviewRequestTrigger`.
+/// - The 30-day program: right after the celebration that ends a week, or the whole program.
+///
+/// Both share one gap between prompts, so neither uses up a prompt the other just asked for.
 enum ReviewRequestTrigger {
 
     static let lastRequestedDateKey = "lastReviewRequestDate"
@@ -29,6 +33,22 @@ enum ReviewRequestTrigger {
         calendar: Calendar = .current
     ) -> Bool {
         guard contentReadCount >= minimumContentRead, readingDayCount >= minimumReadingDays else { return false }
+        return isPastGap(since: lastRequestedDate, now: now, calendar: calendar)
+    }
+
+    /// After a program milestone celebration closes. Checking in at the end of a week is a high point that says
+    /// the program is working for them, so there's no reading threshold, only the gap between prompts. That gap
+    /// is longer than the program, so in practice this asks once, at the first milestone they reach (usually
+    /// day 7), unless reading asked recently.
+    static func shouldRequestAfterProgramMilestone(
+        lastRequestedDate: Date?,
+        now: Date = .now,
+        calendar: Calendar = .current
+    ) -> Bool {
+        isPastGap(since: lastRequestedDate, now: now, calendar: calendar)
+    }
+
+    private static func isPastGap(since lastRequestedDate: Date?, now: Date, calendar: Calendar) -> Bool {
         guard let lastRequestedDate else { return true }
         let daysSinceLastRequest = calendar.dateComponents(
             [.day],

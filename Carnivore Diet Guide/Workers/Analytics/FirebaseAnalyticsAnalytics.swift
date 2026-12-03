@@ -37,8 +37,12 @@ class FirebaseAnalyticsAnalytics: Analytics {
     func logReviewRequested(contentReadCount: Int) {
         FirebaseAnalytics.Analytics.logEvent(
             "review_requested",
-            parameters: ["content_read_count": contentReadCount]
+            parameters: ["trigger": "content_read", "content_read_count": contentReadCount]
         )
+    }
+
+    func logReviewRequested(afterProgramMilestoneDay day: Int) {
+        log("review_requested", ["trigger": "program_milestone", "day": day])
     }
 
     func logProgramStarted(startDay: Int, hasGoal: Bool) {

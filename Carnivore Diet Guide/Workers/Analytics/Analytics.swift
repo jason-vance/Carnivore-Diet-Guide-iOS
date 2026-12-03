@@ -13,6 +13,8 @@ protocol Analytics {
     func logNutrientLoggerPromoTapped(placement: String)
     func logPremiumCTATapped(placement: PremiumCTAPlacement)
     func logReviewRequested(contentReadCount: Int)
+    /// The rating prompt was asked for after a 30-day program milestone celebration.
+    func logReviewRequested(afterProgramMilestoneDay day: Int)
 
     // MARK: Subscriptions
 
@@ -121,6 +123,7 @@ class MockAnalytics: Analytics {
     func logNutrientLoggerPromoTapped(placement: String) { }
     func logPremiumCTATapped(placement: PremiumCTAPlacement) { }
     func logReviewRequested(contentReadCount: Int) { }
+    func logReviewRequested(afterProgramMilestoneDay day: Int) { }
     func setIsSubscriber(_ isSubscriber: Bool) { }
     func logTransaction(_ transaction: StoreKit.Transaction) { }
     func logPaywallShown(source: PaywallSource) { }
